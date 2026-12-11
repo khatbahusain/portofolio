@@ -20,7 +20,10 @@
   <script>
     // apply saved preferences before paint
     try {
-      var l = localStorage.getItem("lang"); if (l) document.documentElement.lang = l;
+      var q = new URLSearchParams(location.search).get("lang");
+      var l = (q === "en" || q === "fr") ? q : localStorage.getItem("lang");
+      if (!l) l = /^fr\b/i.test(navigator.language || "") ? "fr" : "en";
+      document.documentElement.lang = l;
       var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t;
     } catch (e) {}
   </script>
@@ -57,12 +60,16 @@
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="dot"></span><span data-l="fr">Ingénieur IA & Data Engineer · Rennes</span><span data-l="en">AI Engineer & Data Engineer · Rennes, France</span></p>
         <h1>Husain KHATBA</h1>
-        <p class="lead" data-l="fr">Je travaille sur des <strong>agents IA</strong> et des <strong>plateformes de données</strong>, de la collecte à la mise en production : nettoyage et croisement des données, modèles de langage, serveurs MCP.</p>
-        <p class="lead" data-l="en">I work on <strong>AI agents</strong> and <strong>data platforms</strong>, from data collection to production: cleaning and cross-referencing data, language models, MCP servers.</p>
+        <p class="lead" data-l="fr">Je conçois et mets en production des <strong>produits IA</strong> de bout en bout : <strong>agents IA</strong> avec serveurs MCP, assistants RAG, <strong>LLM affinés</strong> servis sur GPU, et les plateformes de données qui les alimentent. Je choisis les modèles sur des critères mesurés, qualité et coût.</p>
+        <p class="lead" data-l="en">I build and ship <strong>AI products</strong> end to end: <strong>AI agents</strong> with MCP servers, RAG assistants, <strong>fine-tuned LLMs</strong> served on GPU, and the data platforms that feed them. I choose models on measured quality and cost.</p>
         <div class="cta">
-          <a class="btn primary" href="Husain_Khatba_CV_2026.pdf" target="_blank" rel="noopener">
+          <a class="btn primary" data-l="fr" href="Husain_Khatba_CV_2026.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-            <span data-l="fr">Télécharger le CV</span><span data-l="en">Download CV (FR)</span>
+            Télécharger le CV
+          </a>
+          <a class="btn primary" data-l="en" href="Husain_Khatba_CV_EN.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+            Download CV
           </a>
           <a class="btn" href="https://www.linkedin.com/in/husain-khatba-aa027a13a/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/khatbahusain" target="_blank" rel="noopener">GitHub</a>
@@ -106,16 +113,18 @@
           <p data-l="fr">Plateforme régionale d'analyse de l'emploi, de la formation et des compétences en Bretagne.</p>
           <p data-l="en">Regional platform analysing jobs, training and skills across Brittany.</p>
           <ul data-l="fr">
-            <li>Collecte et nettoyage quotidiens des données (API France Travail, Onisep, GREF, open data RNCP) dans PostgreSQL, modèle analytique en étoile.</li>
-            <li>Extraction des compétences dans les offres et les formations par LLM, rapprochement avec le référentiel ROME par embeddings.</li>
-            <li>Application web de restitution, déployée avec Docker.</li>
+            <li>Architecture et réalisation de bout en bout, des pipelines de données à la mise en production.</li>
+            <li>Environ 2 000 offres d'emploi traitées par jour (API France Travail, Onisep, GREF, open data RNCP) dans PostgreSQL, modèle analytique en étoile.</li>
+            <li>LLM affiné (LoRA) pour extraire les compétences, servi par vLLM sur GPU, puis rapproché du référentiel ROME par embeddings.</li>
+            <li>Application web (FastAPI, React) déployée avec Docker, utilisée par les équipes de la Région.</li>
           </ul>
           <ul data-l="en">
-            <li>Daily collection and cleaning of job and training data (France Travail API, Onisep, GREF, RNCP open data) into PostgreSQL, with a star-schema analytics model.</li>
-            <li>LLM-based skill extraction from job ads and courses, matched to the ROME skills framework with embeddings.</li>
-            <li>Web analytics application, deployed with Docker.</li>
+            <li>Designed and built end to end, from data pipelines to production.</li>
+            <li>About 2,000 job ads processed per day (France Travail API, Onisep, GREF, RNCP open data) into PostgreSQL, with a star-schema analytics model.</li>
+            <li>LoRA fine-tuned LLM for skill extraction, served with vLLM on GPU, matched to the ROME skills framework with embeddings.</li>
+            <li>Web application (FastAPI, React) deployed with Docker, used by the Region's teams.</li>
           </ul>
-          <div class="tags"><span>ETL</span><span>PostgreSQL</span><span>NuExtract</span><span>vLLM</span><span>ChromaDB</span><span>FastAPI</span><span>React</span></div>
+          <div class="tags"><span>ETL</span><span>PostgreSQL</span><span>LoRA</span><span>vLLM</span><span>GPU</span><span>ChromaDB</span><span>FastAPI</span><span>React</span></div>
         </article>
 
         <article class="project big reveal">
@@ -134,17 +143,43 @@
             <li>Collecte automatisée et nettoyage des données (France Travail, Carif-Oref, RNCP / Certif Info).</li>
             <li>Croisement des offres, des demandeurs d'emploi, des sortants de formation et de l'offre de formation par métier, compétence et territoire.</li>
             <li>Serveur MCP qui expose ces données à l'agent sous forme d'outils ; orchestration LLM + outils pour analyser les écarts de compétences.</li>
+            <li>Plusieurs versions successives en production, avec des contrôles automatiques de cohérence.</li>
           </ul>
           <ul data-l="en">
             <li>Automated collection and cleaning of data (France Travail, Carif-Oref, RNCP / Certif Info).</li>
             <li>Cross-referencing job ads, jobseekers, training graduates and course offers by occupation, skill and territory.</li>
             <li>An MCP server exposing this data to the agent as tools; LLM + tool orchestration to analyse skills gaps.</li>
+            <li>Several successive releases in production, with automated consistency checks.</li>
           </ul>
           <div class="tags"><span>MCP</span><span>Tool calling</span><span>LLM</span><span>PostgreSQL</span><span>FastAPI</span><span>React</span></div>
         </article>
       </div>
 
       <div class="featured small">
+        <article class="project reveal">
+          <div class="project-top"><div class="logos"><span class="logo-tile icon">∿</span></div><span class="badge">−60%</span></div>
+          <p class="client"><span data-l="fr">Énergies marines</span><span data-l="en">Offshore energy</span></p>
+          <h3><span data-l="fr">Anomalies et chatbot de données</span><span data-l="en">Anomaly detection & data chatbot</span></h3>
+          <p data-l="fr">Bouées offshore (LIDAR, ADCP, capteurs météo-océaniques) : outil d'analyse d'anomalies qui a réduit de 60 % les tickets liés à l'analyse de données, et chatbot qui traduit les questions en requêtes SQL.</p>
+          <p data-l="en">Offshore buoys (LIDAR, ADCP, met-ocean sensors): an anomaly analysis tool that cut data-analysis tickets by 60%, and a chatbot that turns questions into SQL queries.</p>
+          <div class="tags"><span>Anomaly detection</span><span>Text-to-SQL</span><span>LlamaIndex</span><span>Langfuse</span></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><div class="logos"><span class="logo-tile icon">⌕</span></div></div>
+          <p class="client"><span data-l="fr">Santé animale</span><span data-l="en">Veterinary health-tech</span></p>
+          <h3><span data-l="fr">Agent RAG privé</span><span data-l="en">Private RAG agent</span></h3>
+          <p data-l="fr">Diagnostic IA et feuille de route, puis agent RAG sur un corpus confidentiel : recherche hybride et LLM open source affiné exécuté en local, les données restent dans l'entreprise.</p>
+          <p data-l="en">AI assessment and roadmap, then a RAG agent on a confidential corpus: hybrid search and a fine-tuned open-source LLM run on-premise, so the data never leaves the company.</p>
+          <div class="tags"><span>RAG</span><span>FAISS</span><span>BM25</span><span>On-premise LLM</span></div>
+        </article>
+        <article class="project reveal">
+          <div class="project-top"><div class="logos"><span class="logo-tile icon">⇅</span></div></div>
+          <p class="client"><span data-l="fr">Évaluation de LLM</span><span data-l="en">LLM evaluation</span></p>
+          <h3><span data-l="fr">Banc de comparaison de LLM</span><span data-l="en">LLM benchmark</span></h3>
+          <p data-l="fr">Campagnes sur des offres réelles pour l'extraction de compétences, avec interface de validation : choix du modèle en production sur la qualité et le coût mesurés.</p>
+          <p data-l="en">Skill-extraction campaigns on real job ads with a validation interface, to choose the production model on measured quality and cost.</p>
+          <div class="tags"><span>NuExtract</span><span>Mistral</span><span>GPT-4o-mini</span></div>
+        </article>
         <article class="project reveal">
           <div class="project-top"><div class="logos"><span class="logo-tile wide"><img src="assets/logos/fleury.png" alt="Fleury Michon" /></span></div></div>
           <p class="client">Fleury Michon</p>
@@ -193,7 +228,7 @@
               <li><img src="assets/logos/bretagne.png" alt="" /><span><b>Région Bretagne</b> · Data Breizh Compétences</span></li>
               <li><img src="assets/logos/normandie.png" alt="" /><span><b>Carif-Oref / Région Normandie</b> · <span data-l="fr">Agent IA emploi-formation</span><span data-l="en">Jobs & training AI agent</span></span></li>
               <li><img src="assets/logos/fleury.png" alt="" class="wide" /><span><b>Fleury Michon</b> · <span data-l="fr">POC OCR et consolidation des ventes</span><span data-l="en">OCR & sales consolidation POC</span></span></li>
-              <li><span class="dot-ico"></span><span data-l="fr"><b>Autres projets</b> · recommandation (tourisme en ligne), qualité de l'air (IoT), R&D Computer Vision</span><span data-l="en"><b>Other projects</b> · recommendation (online travel), air quality (IoT), computer vision R&D</span></li>
+              <li><span class="dot-ico"></span><span data-l="fr"><b>Autres projets</b> · anomalies et chatbot de données (énergies marines), agent RAG privé (santé animale), recommandation (tourisme en ligne), qualité de l'air (IoT), R&D Computer Vision</span><span data-l="en"><b>Other projects</b> · anomaly detection and data chatbot (offshore energy), private RAG agent (veterinary), recommendation (online travel), air quality (IoT), computer vision R&D</span></li>
             </ul>
           </div>
         </li>
@@ -247,8 +282,8 @@
         <article class="mini reveal"><p class="mini-tag"><span data-l="fr">Recommandation</span><span data-l="en">Recommendation</span></p><h3><span data-l="fr">Voyages surprises</span><span data-l="en">Surprise trips</span></h3><p data-l="fr">Recommandation de destinations et d'activités selon le profil du voyageur.</p><p data-l="en">Recommending destinations and activities from the traveller's profile.</p></article>
         <article class="mini reveal"><p class="mini-tag">Deep Learning</p><h3><span data-l="fr">Segmentation sémantique</span><span data-l="en">Semantic segmentation</span></h3><p data-l="fr">Classification d'images au pixel près pour la vision embarquée.</p><p data-l="en">Pixel-level image classification for embedded vision.</p></article>
         <article class="mini reveal"><p class="mini-tag">Medical AI</p><h3><span data-l="fr">Imagerie dentaire</span><span data-l="en">Dental imaging</span></h3><p data-l="fr">Segmentation dentaire et aide à l'imagerie médicale, au croisement de mes deux métiers.</p><p data-l="en">Dental segmentation and medical imaging support, where my two careers meet.</p></article>
+        <article class="mini reveal"><p class="mini-tag"><span data-l="fr">Outils métier</span><span data-l="en">Business tools</span></p><h3><span data-l="fr">ERP et planification</span><span data-l="en">ERP & planning</span></h3><p data-l="fr">Suivi de production et de stocks, et planification de production en ligne pour des PME industrielles.</p><p data-l="en">Production and inventory tracking, and online production planning for industrial SMEs.</p></article>
         <article class="mini reveal"><p class="mini-tag">NLP</p><h3>CovidBot</h3><p data-l="fr">Assistant conversationnel Telegram en darija pour informer pendant la pandémie.</p><p data-l="en">Telegram assistant in Darija sharing health guidance during the pandemic.</p></article>
-        <article class="mini reveal"><p class="mini-tag">Data Viz</p><h3><span data-l="fr">Bouées maritimes</span><span data-l="en">Maritime buoys</span></h3><p data-l="fr">Visualisation des données de capteurs de bouées, graphiques et rapports automatiques.</p><p data-l="en">Buoy sensor data visualisation with automated charts and reports.</p></article>
       </div>
     </section>
 
@@ -261,7 +296,7 @@
       <div class="skills">
         <div class="skill-card reveal">
           <h3><span data-l="fr">IA & agents</span><span data-l="en">AI & agents</span></h3>
-          <div class="chips"><span>LLM</span><span>IA agentique</span><span>MCP</span><span>Tool calling</span><span>RAG</span><span>Embeddings</span><span>NLP</span><span>Machine Learning</span><span>Deep Learning</span><span>Computer Vision</span></div>
+          <div class="chips"><span>LLM</span><span><span data-l="fr">IA agentique</span><span data-l="en">Agentic AI</span></span><span>MCP</span><span>Tool calling</span><span>RAG</span><span>Embeddings</span><span><span data-l="fr">Fine-tuning LoRA</span><span data-l="en">LoRA fine-tuning</span></span><span>Hugging Face</span><span>LlamaIndex</span><span>LangChain</span><span>FAISS</span><span>ChromaDB</span><span>Langfuse</span><span>NLP</span><span>Machine Learning</span><span>Deep Learning</span><span>Computer Vision</span></div>
         </div>
         <div class="skill-card reveal">
           <h3>Data Engineering</h3>
@@ -273,7 +308,7 @@
         </div>
         <div class="skill-card reveal">
           <h3>Cloud & DevOps</h3>
-          <div class="chips"><span>Docker</span><span>GitHub Actions</span><span>Azure</span><span>GCP</span><span>vLLM</span><span>Modal</span><span>Git</span></div>
+          <div class="chips"><span>Docker</span><span>GPU (CUDA)</span><span>vLLM</span><span>Ollama</span><span>CI/CD</span><span>GitHub Actions</span><span>GitLab CI</span><span>Azure</span><span>GCP</span><span>Modal</span><span>Git</span></div>
         </div>
       </div>
     </section>
